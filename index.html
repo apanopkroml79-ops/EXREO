@@ -1,0 +1,126 @@
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>EXREO</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#090b16;color:white;font-family:Arial,sans-serif}
+header{padding:20px 6%;background:#15182b;display:flex;justify-content:space-between;align-items:center}
+.logo{font-size:30px;color:#a78bfa;font-weight:900}
+button{padding:13px 20px;border:0;border-radius:12px;background:#895cf6;color:white;font-weight:bold;cursor:pointer}
+.hero{padding:65px 7%;background:linear-gradient(130deg,#38205e,#101426)}
+h1{font-size:45px;line-height:1.5}
+h1 span{color:#ad91ff}
+p{color:#b9b9cf;line-height:2}
+main{padding:30px 6%}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:18px}
+.card{background:#171b30;padding:25px;border:1px solid #34304e;border-radius:18px}
+.card button{width:100%}
+.icon{font-size:40px}
+.stat{background:#171b30;padding:20px;border-radius:15px;text-align:center;margin-bottom:25px}
+.modal{display:none;position:fixed;inset:0;background:#000c;align-items:center;justify-content:center;padding:20px}
+.dialog{background:#191d32;padding:25px;border-radius:18px;width:100%;max-width:400px}
+input{width:100%;padding:14px;margin:12px 0;background:#090b16;color:white;border:1px solid #555;border-radius:10px}
+footer{text-align:center;padding:30px;color:#aaa}
+</style>
+</head>
+<body>
+<header>
+<div class="logo">EXREO.</div>
+<button onclick="show('login')">دخول المدير</button>
+</header>
+
+<section class="hero">
+<h1>مستقبلك يبدأ من<br><span>عالم البرمجة</span></h1>
+<p>تعلم البرمجة بطريقة ممتعة وتفاعلية مع منصة EXREO.</p>
+<button onclick="document.getElementById('courses').scrollIntoView()">ابدأ التعلم ←</button>
+</section>
+
+<main>
+<h2>لوحة الطالب</h2>
+<div class="stat">
+<h2>⭐ <span id="points">0</span></h2>
+النقاط المكتسبة
+</div>
+
+<h2 id="courses">المسارات التعليمية</h2>
+<div class="cards">
+<div class="card">
+<div class="icon">🐍</div>
+<h3>Python</h3>
+<p>تعلم البرمجة من الصفر.</p>
+<button onclick="start('Python')">ابدأ التعلم</button>
+</div>
+<div class="card">
+<div class="icon">🌐</div>
+<h3>HTML & CSS</h3>
+<p>تعلم تصميم المواقع.</p>
+<button onclick="start('HTML & CSS')">ابدأ التعلم</button>
+</div>
+<div class="card">
+<div class="icon">⚡</div>
+<h3>JavaScript</h3>
+<p>اصنع مواقع تفاعلية.</p>
+<button onclick="start('JavaScript')">ابدأ التعلم</button>
+</div>
+</div>
+</main>
+
+<div class="modal" id="login">
+<div class="dialog">
+<h2>دخول المدير 🔐</h2>
+<input id="pass" type="password" placeholder="الرقم السري">
+<p id="error"></p>
+<button onclick="admin()">دخول</button>
+<button onclick="hide('login')">إغلاق</button>
+</div>
+</div>
+
+<div class="modal" id="admin">
+<div class="dialog">
+<h2>لوحة المدير</h2>
+<p>أهلاً بك في EXREO</p>
+<p>إدارة المنصة التجريبية</p>
+<button onclick="hide('admin')">إغلاق</button>
+</div>
+</div>
+
+<div class="modal" id="lesson">
+<div class="dialog">
+<h2 id="lessonName"></h2>
+<p>ما وظيفة البرمجة؟</p>
+<button onclick="answer()">كتابة الأوامر وبناء البرامج</button>
+<p id="result"></p>
+<button onclick="hide('lesson')">إغلاق</button>
+</div>
+</div>
+
+<footer>EXREO © 2026</footer>
+
+<script>
+let points=0;
+function show(id){document.getElementById(id).style.display='flex'}
+function hide(id){document.getElementById(id).style.display='none'}
+function admin(){
+if(document.getElementById('pass').value==='2468'){
+hide('login');show('admin');
+}else{
+document.getElementById('error').textContent='الرقم السري خطأ';
+}
+}
+function start(name){
+document.getElementById('lessonName').textContent='مسار '+name;
+document.getElementById('result').textContent='';
+show('lesson');
+}
+function answer(){
+points+=10;
+document.getElementById('points').textContent=points;
+document.getElementById('result').textContent='أحسنت! ربحت 10 نقاط 🎉';
+}
+</script>
+</body>
+</html>
